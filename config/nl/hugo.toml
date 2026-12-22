@@ -1,0 +1,5 @@
+# Dutch build -> woutervanwijk.nl
+# Build with: hugo -e nl -d public-nl
+baseURL = "https://woutervanwijk.nl/"
+defaultContentLanguage = "nl"
+disableLanguages = ["en"]

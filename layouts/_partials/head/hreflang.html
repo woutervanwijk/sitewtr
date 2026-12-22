@@ -1,0 +1,12 @@
+{{- /* Two domains, one path per page: each page links to the same path on both domains.
+     Override of the theme's layouts/_partials/head/hreflang.html, which relies on
+     Hugo translations that do not exist in our single-language-per-domain builds. */ -}}
+{{- $alternate := true -}}
+{{- if isset .Params "alternate" -}}
+  {{- $alternate = .Params.alternate -}}
+{{- end -}}
+{{- if $alternate -}}
+<link rel="alternate" hreflang="en" href="{{ printf "%s%s" .Site.Params.domains.en .RelPermalink }}" />
+<link rel="alternate" hreflang="nl" href="{{ printf "%s%s" .Site.Params.domains.nl .RelPermalink }}" />
+<link rel="alternate" hreflang="x-default" href="{{ printf "%s%s" .Site.Params.domains.en .RelPermalink }}" />
+{{- end -}}

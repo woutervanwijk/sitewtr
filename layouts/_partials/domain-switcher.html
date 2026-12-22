@@ -1,0 +1,15 @@
+{{- /* Language switch between the two domains: links to the same path on the other domain.
+     Called from our override of layouts/_partials/header.html (desktop + mobile). */ -}}
+{{- $alternate := true -}}
+{{- if isset .Params "alternate" -}}
+  {{- $alternate = .Params.alternate -}}
+{{- end -}}
+{{- if $alternate -}}
+  {{- $domain := .Site.Params.domains.nl -}}
+  {{- $label := "NL" -}}
+  {{- if eq .Site.Language.Lang "nl" -}}
+    {{- $domain = .Site.Params.domains.en -}}
+    {{- $label = "EN" -}}
+  {{- end -}}
+  <a class="menu-item domain-switch" href="{{ printf "%s%s" $domain .RelPermalink }}" title="{{ T "selectLanguage" }}">{{ $label }}</a>
+{{- end -}}
