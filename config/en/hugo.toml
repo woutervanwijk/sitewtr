@@ -1,0 +1,5 @@
+# English build -> wouter.info
+# Build with: hugo -e en -d public-en
+baseURL = "https://wouter.info/"
+defaultContentLanguage = "en"
+disableLanguages = ["nl"]

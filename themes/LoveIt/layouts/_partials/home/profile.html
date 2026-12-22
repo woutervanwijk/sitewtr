@@ -1,0 +1,66 @@
+{{- $profile := .Site.Params.home.profile -}}
+<div class="home-profile">
+    {{- $avatar := $profile.avatarURL -}}
+    {{- with $profile.gravatarEmail -}}
+        {{- $avatar = md5 . | printf "https://www.gravatar.com/avatar/%v?s=240&d=mp" -}}
+    {{- end -}}
+    {{- if $avatar -}}
+        {{- /* The avatar is 6rem wide above the posts, else 8rem: copies for 1x, 2x and 3x screens. */ -}}
+        {{- $sizes := cond (ne .Site.Params.home.posts.enable false) "6rem" "8rem" -}}
+        {{- $widths := cond (eq $sizes "6rem") (slice 96 192 288) (slice 128 256 384) -}}
+        {{- $alt := $profile.title | plainify | htmlUnescape | strings.TrimSpace | default .Site.Title -}}
+        {{- $image := dict "Src" $avatar "Alt" $alt "Resources" .Resources "Eager" true "Sizes" $sizes "Widths" $widths -}}
+        <div class="home-avatar">
+            {{- $menus := $.Site.Menus.main | default slice -}}
+            {{- with index $menus 0 -}}
+                {{- $url := .URL | relLangURL -}}
+                {{- with .Page -}}
+                    {{- $url = .RelPermalink -}}
+                {{- end -}}
+                <a href="{{ $url }}"{{ with .Title | default .Name }} title="{{ . }}"{{ end }}{{ if (urls.Parse $url).Host }} rel="noopener noreferrer" target="_blank"{{ end }}>
+                    {{- partial "plugin/img.html" $image -}}
+                </a>
+            {{- else -}}
+                {{- partial "plugin/img.html" $image -}}
+            {{- end -}}
+        </div>
+    {{- end -}}
+
+    {{- with $profile.title -}}
+        <h1 class="home-title">
+            {{- partial "function/icons.html" . | safeHTML -}}
+        </h1>
+    {{- end -}}
+
+    {{- with $profile.subtitle -}}
+        <div class="home-subtitle">
+            {{- if $profile.typeit -}}
+                {{- $id := dict "Content" . "Scratch" $.Scratch | partial "function/id.html" -}}
+                <div id="{{ $id }}" class="typeit"></div>
+                {{- dict $id (slice $id) | dict "typeitMap" | merge ($.Scratch.Get "this") | $.Scratch.Set "this" -}}
+            {{- else -}}
+                {{- partial "function/icons.html" . | safeHTML -}}
+            {{- end -}}
+        </div>
+    {{- end -}}
+
+    {{- with $profile.extra -}}
+        <p class="home-extra{{ if not $profile.extraItalic }} no-italic{{ end }}">
+            {{- partial "function/icons.html" . | safeHTML -}}
+        </p>
+    {{- end -}}
+
+    {{- if $profile.social -}}
+        <div class="links">
+            {{- range partial "function/social.html" . -}}
+                {{- partial "plugin/social.html" . -}}
+            {{- end -}}
+        </div>
+    {{- end -}}
+
+    {{- with $profile.disclaimer -}}
+        <p class="home-disclaimer">
+            {{- partial "function/icons.html" . | safeHTML -}}
+        </p>
+    {{- end -}}
+</div>
